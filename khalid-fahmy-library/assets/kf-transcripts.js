@@ -105,3 +105,38 @@
   new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule); else schedule();
 })();
+
+/* صوت Google Drive: إذا تعذّر تشغيل ملف الصوت داخل المشغّل يُعرض مشغّل معاينة Google Drive لنفس الملف. */
+(function () {
+  function driveId(src) {
+    var m = /drive\.google\.com\/uc\?[^"']*[?&]?id=([A-Za-z0-9_-]+)/.exec(src || "") || /drive\.usercontent\.google\.com\/download\?[^"']*id=([A-Za-z0-9_-]+)/.exec(src || "");
+    return m ? m[1] : null;
+  }
+  function swap(a) {
+    if (!a || a.tagName !== "AUDIO" || a.dataset.kfDrive === "1") return;
+    var id = driveId(a.currentSrc || a.getAttribute("src"));
+    if (!id) return;
+    a.dataset.kfDrive = "1";
+    var frame = document.createElement("iframe");
+    frame.className = "kf-drive-audio";
+    frame.src = "https://drive.google.com/file/d/" + id + "/preview";
+    frame.title = "مشغّل الصوت";
+    frame.allow = "autoplay";
+    frame.setAttribute("allowfullscreen", "");
+    frame.style.cssText = "width:100%;height:120px;border:0;border-radius:12px;background:#000;display:block";
+    a.style.display = "none";
+    a.pause && a.pause();
+    if (a.nextSibling) a.parentNode.insertBefore(frame, a.nextSibling); else a.parentNode.appendChild(frame);
+  }
+  function check(a) {
+    if (!a || a.tagName !== "AUDIO") return;
+    if (driveId(a.currentSrc || a.getAttribute("src"))) swap(a);
+  }
+  function scanAudio() {
+    var list = document.querySelectorAll("audio");
+    for (var i = 0; i < list.length; i++) check(list[i]);
+  }
+  new MutationObserver(scanAudio).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("error", function (e) { if (e.target && e.target.tagName === "AUDIO") swap(e.target); }, true);
+  scanAudio();
+})();
