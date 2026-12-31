@@ -24,8 +24,36 @@
       ".kf-transcript>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:16px;color:#e8d28a;list-style-position:inside}" +
       ".kf-transcript .kf-transcript-body{max-height:60vh;overflow-y:auto;padding:4px 18px 16px;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:19px;line-height:2.05}" +
       ".kf-transcript .kf-transcript-body p{margin:0 0 12px}" +
+      ".kf-footnotes{margin:8px 0 4px;padding-top:10px;border-top:1px solid rgba(201,168,76,.35);font-size:.92em}" +
+      ".kf-footnotes h3{font-size:1.05em;margin:0 0 6px;color:#e8d28a}" +
+      ".kf-footnotes ol{list-style:none;padding:0;margin:0}" +
+      ".kf-footnotes li::before{content:attr(data-n) '. ';font-weight:700}" +
+      "sup.fn-ref a{color:inherit;text-decoration:none;font-weight:700}" +
       "@media (max-width:640px){.kf-transcript{margin:10px 10px 4px}.kf-transcript .kf-transcript-body{font-size:17px;padding:2px 12px 12px}}";
     document.head.appendChild(s);
+  }
+  var SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+  function linkSuperscripts(el, nums, seen) {
+    var text = el.textContent;
+    if (!/[⁰¹²³⁴-⁹]/.test(text)) return;
+    el.textContent = "";
+    var re = /[⁰¹²³⁴-⁹]+/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var n = Number([].map.call(m[0], function (c) { return SUP[c] || ""; }).join(""));
+      if (nums[n]) {
+        var sup = document.createElement("sup");
+        sup.className = "fn-ref";
+        var a = document.createElement("a");
+        a.href = "#fn-" + n;
+        if (!seen[n]) { a.id = "fnref-" + n; seen[n] = true; }
+        a.textContent = m[0];
+        sup.appendChild(a);
+        el.appendChild(sup);
+      } else el.appendChild(document.createTextNode(m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
   }
   function render(dialog, holder, id, data) {
     if (!data || !Array.isArray(data.paragraphs) || !data.paragraphs.length) return;
@@ -41,11 +69,34 @@
     d.appendChild(sum);
     var body = document.createElement("div");
     body.className = "kf-transcript-body";
+    var fns = Array.isArray(data.footnotes) ? data.footnotes.filter(function (f) { return f && String(f.text || "").trim(); }) : [];
+    var fnNums = {};
+    fns.forEach(function (f, i) { fnNums[Number(f.n) || i + 1] = true; });
+    var seenFn = {};
     data.paragraphs.forEach(function (p) {
       var el = document.createElement("p");
       el.textContent = p;
+      if (fns.length) linkSuperscripts(el, fnNums, seenFn);
       body.appendChild(el);
     });
+    if (fns.length) {
+      var sec = document.createElement("section");
+      sec.className = "kf-footnotes";
+      var h = document.createElement("h3");
+      h.textContent = "الحواشي";
+      sec.appendChild(h);
+      var ol = document.createElement("ol");
+      fns.forEach(function (f, i) {
+        var n = Number(f.n) || i + 1;
+        var li = document.createElement("li");
+        li.id = "fn-" + n;
+        li.setAttribute("data-n", String(n).replace(/\d/g, function (x) { return "٠١٢٣٤٥٦٧٨٩"[+x]; }));
+        li.textContent = f.text;
+        ol.appendChild(li);
+      });
+      sec.appendChild(ol);
+      body.appendChild(sec);
+    }
     d.appendChild(body);
     var anchor = holder;
     while (anchor.parentElement && anchor.parentElement !== dialog && !(anchor.parentElement.classList.contains("relative") && anchor.parentElement.classList.contains("p-4"))) anchor = anchor.parentElement;
