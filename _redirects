@@ -1,3 +1,4 @@
 /khalid-fahmy-library/assets/*  /khalid-fahmy-library/assets/:splat  200
 /khalid-fahmy-library/data/*  /khalid-fahmy-library/data/:splat  200
-/khalid-fahmy-library/*  /khalid-fahmy-library/index.html  200
+/khalid-fahmy-library/launch-assets/*  /khalid-fahmy-library/launch-assets/:splat  200
+/khalid-fahmy-library/*  /khalid-fahmy-library/  200

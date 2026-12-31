@@ -53,7 +53,30 @@
     if (anchor.nextSibling) container.insertBefore(d, anchor.nextSibling); else container.appendChild(d);
     dialog.classList.add("kf-has-transcript");
   }
+  function parentFooter() {
+    if (document.getElementById("mueen-parent-links")) return;
+    if (!document.body) return;
+    var f = document.createElement("footer");
+    f.id = "mueen-parent-links";
+    f.className = "mueen-parent-links";
+    f.setAttribute("dir", "rtl");
+    f.setAttribute("aria-label", "روابط منصة مُعين");
+    f.innerHTML = '<a href="https://www.facebook.com/profile.php?id=61589935061240" target="_blank" rel="noopener">صفحتنا على فيسبوك</a><span class="mueen-sep" aria-hidden="true">·</span><a href="https://moeenlibrary.com/" target="_blank" rel="noopener">منصة معين</a>';
+    document.body.appendChild(f);
+  }
+  function parentStyle() {
+    if (document.getElementById("mueen-parent-style")) return;
+    var s = document.createElement("style");
+    s.id = "mueen-parent-style";
+    s.textContent = ".mueen-parent-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;box-sizing:border-box;width:100%;margin:0;padding:6px 12px 72px;direction:rtl;text-align:center;font-size:14px;line-height:1.5;background:rgba(127,127,127,.07);border-top:1px solid rgba(127,127,127,.28);color:inherit;position:relative;z-index:5;clear:both}" +
+      "@media (min-width:768px){.mueen-parent-links{padding-bottom:6px}}" +
+      ".mueen-parent-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:14px;opacity:.92}" +
+      ".mueen-parent-links .mueen-sep{opacity:.55;padding:0 2px}";
+    document.head.appendChild(s);
+  }
   function scan() {
+    parentStyle();
+    parentFooter();
     var frames = document.querySelectorAll('[role="dialog"] iframe');
     for (var i = 0; i < frames.length; i++) {
       (function (f) {
