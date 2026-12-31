@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="????? ??????? ???? ???? ? ??? ???? ????? ????">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a3a2a"/>
+      <stop offset="55%" stop-color="#245a4a"/>
+      <stop offset="100%" stop-color="#0f2419"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A7B3C"/>
+      <stop offset="50%" stop-color="#E8C878"/>
+      <stop offset="100%" stop-color="#9A7B3C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect x="48" y="48" width="704" height="904" rx="28" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.9"/>
+  <rect x="80" y="120" width="640" height="480" rx="20" fill="rgba(250,247,242,0.08)" stroke="rgba(232,200,120,0.35)" stroke-width="2"/>
+  <text x="400" y="260" text-anchor="middle" fill="#E8C878" font-family="Tahoma, Arial, sans-serif" font-size="48" font-weight="700" direction="rtl">??????? ???????</text>
+  <text x="400" y="330" text-anchor="middle" fill="#f5f0e6" font-family="Tahoma, Arial, sans-serif" font-size="30" font-weight="600" direction="rtl">??????? ???? ???? ???????</text>
+  <text x="400" y="390" text-anchor="middle" fill="#c9d4ce" font-family="Tahoma, Arial, sans-serif" font-size="24" direction="rtl">??? ???? ????? ? ??????? ??????? ?????</text>
+  <text x="400" y="450" text-anchor="middle" fill="#b8c9be" font-family="Tahoma, Arial, sans-serif" font-size="20" direction="rtl">?????? ? ??????? ? ?????? ? ????? ?????</text>
+  <text x="400" y="780" text-anchor="middle" fill="#E8C878" font-family="Tahoma, Arial, sans-serif" font-size="22" font-weight="600" direction="rtl">???? ??????</text>
+  <text x="400" y="820" text-anchor="middle" fill="#b8c9be" font-family="Tahoma, Arial, sans-serif" font-size="17" direction="rtl">???? ?????? ?????? ???????</text>
+  <text x="400" y="900" text-anchor="middle" fill="#8fa896" font-family="Tahoma, Arial, sans-serif" font-size="20" direction="rtl">???? ???????? ?</text>
+</svg>

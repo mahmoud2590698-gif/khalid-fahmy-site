@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=0216b701-41af-4605-9eaf-966783a11e7f
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>معاينة الافتتاحية — المكتبة</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <script>
+      (function () {
+        var p = "khalid-library-";
+        try {
+          localStorage.setItem(p + "launch-gate-passed", "true");
+          localStorage.setItem(p + "onboarding-done", "true");
+          sessionStorage.removeItem(p + "opening-splash-dismissed");
+          sessionStorage.setItem(p + "channels-gratitude-shown-session", "1");
+          sessionStorage.setItem(p + "mourning-banner-dismissed", "1");
+        } catch (e) {}
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (r) {
+              r.unregister();
+            });
+          });
+        }
+        var base = location.pathname.replace(/\/preview-opening\.html$/, "/");
+        location.replace(base);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>جاري فتح افتتاحية المنصة…</p>
+  </body>
+</html>

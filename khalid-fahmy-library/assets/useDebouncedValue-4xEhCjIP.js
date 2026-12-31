@@ -1,0 +1,1 @@
+import{c as s}from"./index-BswKJ9Hm.js";import{r as t}from"./react-vendor-Z2Co661_.js";const i=[["path",{d:"M21 12a9 9 0 1 1-6.219-8.56",key:"13zald"}]],d=s("loader-circle",i);function m(e,o){const[c,r]=t.useState(e);return t.useEffect(()=>{const n=window.setTimeout(()=>r(e),o);return()=>window.clearTimeout(n)},[e,o]),c}export{d as L,m as u};

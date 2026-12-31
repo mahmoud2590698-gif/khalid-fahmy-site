@@ -1,0 +1,9 @@
+/khalid-fahmy-library/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /khalid-fahmy-library/
+/khalid-fahmy-library/registerSW.js
+  Content-Type: application/javascript; charset=utf-8
+/khalid-fahmy-library/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+/khalid-fahmy-library/data/transcripts/*
+  Cache-Control: no-cache

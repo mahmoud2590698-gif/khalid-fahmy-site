@@ -1,0 +1,1 @@
+import{r as s}from"./react-vendor-Z2Co661_.js";import{I as f,R as l}from"./index-BswKJ9Hm.js";function m(r,t){const[a,o]=s.useState(()=>f(r,t)),u=s.useCallback(e=>{o(e),l(r,e)},[r]);return[a,u]}export{m as u};

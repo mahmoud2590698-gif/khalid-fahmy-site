@@ -1,0 +1,1 @@
+const e={green:"#1a3a2a",greenHover:"#2d5a42",greenDark:"#122a1e",pageBg:"#f8f5ee",surface:"#ffffff",text:"#1c1c1c",textMuted:"#5c5c5c",textOnDark:"#f0ead6",border:"#e8e2d6",gold:"#c9a84c"};export{e as b};
