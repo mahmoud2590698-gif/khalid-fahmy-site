@@ -9,7 +9,7 @@ const server=createServer(async(req,res)=>{
   try{
     let rel=decodeURIComponent((req.url||'/').split('?')[0]);
     if(rel==='/'||rel==='/khalid-fahmy-library') rel='/khalid-fahmy-library/index.html';
-    let file=join(root,normalize(rel.replace(/^\\/+/,'')));
+    let file=join(root,normalize(rel.split('/').filter(Boolean).join('/')));
     const info=await stat(file).catch(()=>null);
     if(info?.isDirectory()) file=join(file,'index.html');
     const data=await readFile(file);
