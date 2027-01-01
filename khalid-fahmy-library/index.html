@@ -87,7 +87,15 @@
     <link rel="stylesheet" crossorigin href="/khalid-fahmy-library/assets/index-S4Ks9aH1.css">
   <link rel="manifest" href="/khalid-fahmy-library/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/khalid-fahmy-library/registerSW.js"></script></head>
   <body>
-    <div id="root"></div>
+    <style>
+      .kf-skip-link{position:fixed;top:12px;right:12px;z-index:9999;padding:.65rem 1rem;border-radius:.6rem;background:#0f3b2b;color:#fff;font-weight:700;transform:translateY(-180%);transition:transform .18s ease}
+      .kf-skip-link:focus{transform:translateY(0);outline:3px solid #d6ad55;outline-offset:3px}
+      .kf-noscript{max-width:42rem;margin:3rem auto;padding:1.25rem;border:1px solid #c9d8cf;border-radius:1rem;background:#f4faf6;color:#16352a;font-family:system-ui,sans-serif;line-height:1.8}
+      .kf-noscript a{color:#0d6445;font-weight:700}
+    </style>
+    <a class="kf-skip-link" href="#root">انتقل إلى المحتوى</a>
+    <main id="root" role="main" aria-label="مكتبة خالد فهمي"></main>
+    <noscript><div class="kf-noscript"><h1>مكتبة خالد فهمي</h1><p>تحتاج المكتبة إلى JavaScript لعرض البحث والكتب والمحاضرات والتفريغات.</p><p><a href="https://khalid-fahmy.moeenlibrary.com/khalid-fahmy-library/">افتح النسخة المنشورة</a> أو فعّل JavaScript ثم أعد تحميل الصفحة.</p></div></noscript>
     <script defer src="/khalid-fahmy-library/assets/kf-transcripts.js?v=4"></script>
   </body>
 </html>
