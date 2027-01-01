@@ -9,12 +9,16 @@ const server=createServer(async(req,res)=>{
   try{
     let rel=decodeURIComponent((req.url||'/').split('?')[0]);
     if(rel==='/'||rel==='/khalid-fahmy-library') rel='/khalid-fahmy-library/index.html';
-    let file=join(root,normalize(rel.replace(/^\/+/,'')));
+    let file=join(root,normalize(rel.replace(/^\\/+/,'')));
     const info=await stat(file).catch(()=>null);
     if(info?.isDirectory()) file=join(file,'index.html');
+    const data=await readFile(file);
+    if(res.headersSent) return;
     res.writeHead(200,{'content-type':mime[file.slice(file.lastIndexOf('.'))]||'application/octet-stream'});
-    res.end(await readFile(file));
-  }catch{res.writeHead(404);res.end('not found')}
+    res.end(data);
+  }catch{
+    if(!res.headersSent){res.writeHead(404);res.end('not found')}
+  }
 });
 await new Promise(resolve=>server.listen(4175,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true});
